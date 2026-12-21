@@ -3,58 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#061b13">
-<title>Nieve de Navidad</title>
+<meta name="theme-color" content="#062c2b">
+<title>Navidad en casa</title>
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{
-  background:
-    radial-gradient(ellipse at 50% 110%,rgba(190,153,83,.16),transparent 48%),
-    radial-gradient(ellipse at 50% -12%,#1d5038 0%,#0b2d20 52%,#03150e 100%);
-}
-.glow{
-  position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 13% 20%,rgba(222,190,126,.07),transparent 35%),
-    radial-gradient(ellipse at 88% 76%,rgba(222,190,126,.08),transparent 38%);
-}
-.snow{position:absolute;inset:-10vh 0 0;pointer-events:none}
-.flake{
-  position:absolute;top:-12vh;left:var(--x);
-  width:var(--s);height:var(--s);border-radius:50%;
-  background:rgba(255,255,255,var(--o));
-  box-shadow:0 0 7px rgba(255,255,255,.28);
-  animation:fall var(--d) linear var(--delay) infinite;
-  will-change:transform;
-}
-@keyframes fall{
-  0%{transform:translate3d(0,-8vh,0)}
-  50%{transform:translate3d(var(--drift),52vh,0)}
-  100%{transform:translate3d(calc(var(--drift)*-.45),118vh,0)}
-}
-@media(prefers-reduced-motion:reduce){.flake{animation-duration:45s!important}}
+  * { box-sizing: border-box; }
+  html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#062c2b; }
+  .scene {
+    position:relative; width:100%; height:100%; overflow:hidden;
+    background: #062c2b url("./fondo-navidad.png") center center / cover no-repeat;
+  }
+  /* Velo sutil para integrar la nieve y dar profundidad */
+  .scene::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(0,20,24,.10), transparent 45%, rgba(0,12,20,.12));
+  }
+  .flake {
+    position:absolute; top:-12vh; z-index:2; pointer-events:none;
+    color:#fff; text-shadow:0 0 7px rgba(220,245,255,.8);
+    opacity:var(--o); font-size:var(--s);
+    animation: snowfall var(--d) linear var(--delay) infinite;
+    will-change:transform;
+  }
+  @keyframes snowfall {
+    0% { transform:translate3d(0,-12vh,0) rotate(0deg); }
+    100% { transform:translate3d(var(--drift),112vh,0) rotate(260deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation-duration:35s !important; }
+  }
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="scene" id="scene" aria-label="Paisaje navideño con nieve cayendo"></div>
 <script>
 (() => {
-  const snow = document.getElementById('snow');
-  // Copos grandes y medianos, repartidos por toda la pantalla.
-  const count = 42;
+  const scene = document.getElementById('scene');
+  const count = 58;
   for (let i = 0; i < count; i++) {
-    const f = document.createElement('i');
-    f.className = 'flake';
-    const size = 4 + Math.random() * 5.5;
-    f.style.setProperty('--x', (Math.random() * 100) + '%');
-    f.style.setProperty('--s', size.toFixed(1) + 'px');
-    f.style.setProperty('--o', (0.48 + Math.random() * 0.48).toFixed(2));
-    f.style.setProperty('--d', (27 + Math.random() * 19).toFixed(1) + 's');
-    f.style.setProperty('--delay', (-Math.random() * 45).toFixed(1) + 's');
-    f.style.setProperty('--drift', ((Math.random() - .5) * 34).toFixed(1) + 'px');
-    snow.appendChild(f);
+    const flake = document.createElement('span');
+    flake.className = 'flake';
+    flake.textContent = Math.random() > .78 ? '✳' : '❄';
+    flake.style.left = (Math.random() * 100) + '%';
+    flake.style.setProperty('--s', (8 + Math.random() * 13) + 'px');
+    flake.style.setProperty('--o', (.35 + Math.random() * .6).toFixed(2));
+    flake.style.setProperty('--d', (13 + Math.random() * 19) + 's');
+    flake.style.setProperty('--delay', (-Math.random() * 30) + 's');
+    flake.style.setProperty('--drift', ((Math.random() - .5) * 100) + 'px');
+    scene.appendChild(flake);
   }
 })();
 </script>
